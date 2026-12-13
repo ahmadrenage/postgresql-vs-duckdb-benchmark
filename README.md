@@ -81,7 +81,7 @@ $pg = @("--host", "127.0.0.1", "--port", "5432", "--user", "postgres", "--db", "
 & $python src/run_all.py @pg --scales S,M,L --out runs/full/results --report-out runs/full/report
 ```
 
-Open `runs/full/report/report.docx` for the generated report. The output folder also contains figures. JSON measurements, query plans, DuckDB files, and `summary.csv` go into `runs/full/results/`. Choose new output paths to retain previous runs. Omitting the output flags writes into the repository's `results/` and `report/` directories.
+After a full run, start with `runs/full/results/summary.csv` for query timings and `runs/full/results/results_suite.json` for the workload comparison. The same directory contains query plans and DuckDB files. Use a new output directory for each run to preserve earlier measurements.
 
 When finished, stop the container if you used Compose, then clear the session credentials.
 
@@ -129,18 +129,6 @@ Initial loading includes checkpointing and PostgreSQL statistics collection. Sto
 - [SQL schemas and queries](sql/) and [concurrent client code](src/bench_oltp.py)
 - [PostgreSQL plans](results/explain_suite_postgres.txt) and [DuckDB plans](results/explain_suite_duckdb.txt)
 - [PostgreSQL scaling results](results/results_postgres.json) and [DuckDB scaling results](results/results_duckdb.json)
-
-### Rebuild the generated report from saved results
-
-After Python setup, copy the saved JSON files to a separate directory. This keeps the published summary intact and requires no running database.
-
-```powershell
-New-Item -ItemType Directory -Force runs/saved/results | Out-Null
-Copy-Item results/results_*.json runs/saved/results/
-& $python src/make_report.py --results runs/saved/results --out runs/saved/report
-```
-
-The [report generator](src/make_report.py) produces a benchmark summary. The entire `report/` directory is excluded from Git.
 
 ### Use your own YOLO predictions
 
