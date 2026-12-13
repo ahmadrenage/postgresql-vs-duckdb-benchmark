@@ -1,0 +1,9 @@
+# PostgreSQL for the measurements: docker compose up -d
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: detbench
+      POSTGRES_PASSWORD: "${DBMS_POSTGRES_PASSWORD:?Set DBMS_POSTGRES_PASSWORD before starting Compose}"
+    ports:
+      - "127.0.0.1:5432:5432"

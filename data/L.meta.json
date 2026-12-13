@@ -1,0 +1,45 @@
+{
+  "name": "L",
+  "source": "synthetic",
+  "seed": 42,
+  "rows": 4876407,
+  "images": 5000,
+  "runs": 10,
+  "models": [
+    "yolo_n",
+    "yolo_s",
+    "yolo_m"
+  ],
+  "classes": [
+    "pedestrian",
+    "people",
+    "bicycle",
+    "car",
+    "van",
+    "truck",
+    "tricycle",
+    "awning-tricycle",
+    "bus",
+    "motor"
+  ],
+  "class_counts": {
+    "pedestrian": 1170554,
+    "people": 390676,
+    "bicycle": 194428,
+    "car": 1755481,
+    "van": 243141,
+    "truck": 146734,
+    "tricycle": 97830,
+    "awning-tricycle": 48910,
+    "bus": 97944,
+    "motor": 730709
+  },
+  "csv_bytes": 499919664,
+  "params": {
+    "CLASS": "awning-tricycle",
+    "CONF": "0.8",
+    "RUN": "1",
+    "T_FROM": "2026-03-06 00:00:00",
+    "T_TO": "2026-03-07 00:00:00"
+  }
+}

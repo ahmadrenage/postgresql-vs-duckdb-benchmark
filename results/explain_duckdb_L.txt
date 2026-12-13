@@ -1,0 +1,180 @@
+-- Q1: Filter by class and confidence
+SELECT image_id, class_name, confidence, x, y, w, h
+FROM detections
+WHERE class_name = 'awning-tricycle'
+  AND confidence >= CAST(0.8 AS REAL);
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0599s │
+│ Data Read:  65.0 MB │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────╮
+│ Projections: image_id, class_name,       │
+│              confidence, x, y, w, h      │
+│ 7,824 rows                        10.0ms │
+╰─────────────────────┒┎───────────────────╯
+╭─ Table Scan ────────┚┖───────────────────╮
+│ Table: L.main.detections                 │
+│ Type: Sequential Scan                    │
+│ Projections: class_name, confidence,     │
+│              image_id, x, y, w, h        │
+│ Filters: class_name = 'awning-tricycle', │
+│          confidence >= 0.8               │
+│ Row Groups Scanned: 42 / 42              │
+│ 7,824 rows                       430.0ms │
+╰──────────────────────────────────────────╯
+
+======================================================================
+
+-- Q2: Top-3 per image
+SELECT image_id, class_name, confidence
+FROM (
+    SELECT image_id, class_name, confidence,
+           row_number() OVER (PARTITION BY image_id ORDER BY confidence DESC, det_id) AS rn
+    FROM detections
+    WHERE run_id = 1
+) AS t
+WHERE rn <= 3;
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0674s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────────────────────────────────────────────────────────────────╮
+│ Projections: #0, #1, #2                                                                              │
+│ 15,000 rows                                                                                      0µs │
+╰───────────────────────────────────────────────────┬──────────────────────────────────────────────────╯
+╭─ Filter ──────────────────────────────────────────┴──────────────────────────────────────────────────╮
+│ Expression: rn <= 3                                                                                  │
+│ 15,000 rows                                                                                      0µs │
+╰───────────────────────────────────────────────────┒┎─────────────────────────────────────────────────╯
+╭─ Projection ──────────────────────────────────────┚┖─────────────────────────────────────────────────╮
+│ Projections: #0, #1, #2, #3, #4                                                                      │
+│ 443,572 rows                                                                                     0µs │
+╰───────────────────────────────────────────────────┒┎─────────────────────────────────────────────────╯
+╭─ Window ──────────────────────────────────────────┚┖─────────────────────────────────────────────────╮
+│ Projections:                                                                                         │
+│ row_number() OVER (PARTITION BY image_id ORDER BY confidence DESC NULLS LAST, det_id ASC NULLS LAST) │
+│ 443,572 rows                                                                                 440.0ms │
+╰───────────────────────────────────────────────────┒┎─────────────────────────────────────────────────╯
+╭─ Table Scan ──────────────────────────────────────┚┖─────────────────────────────────────────────────╮
+│ Table: L.main.detections                                                                             │
+│ Type: Sequential Scan                                                                                │
+│ Projections: image_id, class_name, confidence, det_id                                                │
+│ Filters: run_id = 1                                                                                  │
+│ Row Groups Scanned: 4 / 42                                                                           │
+│ 443,572 rows                                                                                  10.0ms │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================
+
+-- Q3: Aggregates by run and model
+SELECT run_id, model, class_name,
+       count(*)                                  AS n,
+       avg(confidence)                           AS avg_conf,
+       count(*) FILTER (WHERE confidence >= 0.5) AS n_conf50
+FROM detections
+GROUP BY run_id, model, class_name
+ORDER BY run_id, class_name;
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0778s │
+╰─────────────────────╯
+╭─ Projection ───────────────────────────────╮
+│ Projections:                               │
+│ CAST(#0 AS INTEGER),                       │
+│ __internal_decompress_string(#1),          │
+│ __internal_decompress_string(#2), #3, #4,  │
+│ #5                                         │
+│ 100 rows                               0µs │
+╰──────────────────────┬─────────────────────╯
+╭─ Order By ───────────┴─────────────────────╮
+│ Order By: run_id ASC, class_name ASC       │
+│ 100 rows                               0µs │
+╰──────────────────────┬─────────────────────╯
+╭─ Projection ─────────┴─────────────────────╮
+│ Projections:                               │
+│ CAST(#0 AS TINYINT),                       │
+│ __internal_compress_string_ubigint(#1),    │
+│ __internal_compress_string_uhugeint(#2),   │
+│ #3, #4, #5                                 │
+│ 100 rows                               0µs │
+╰──────────────────────┬─────────────────────╯
+╭─ Projection ─────────┴─────────────────────╮
+│ Projections:                               │
+│ CAST(#0 AS INTEGER),                       │
+│ __internal_decompress_string(#1),          │
+│ __internal_decompress_string(#2), #3, #4,  │
+│ #5                                         │
+│ 100 rows                               0µs │
+╰──────────────────────┬─────────────────────╯
+╭─ Hash Group By ──────┴─────────────────────╮
+│ Groups: #0, #1, #2                         │
+│ Aggregates:                                │
+│ count_star(), avg(#3),                     │
+│ count_star() FILTER (WHERE #1) Filter: #1  │
+│ 100 rows                           400.0ms │
+╰──────────────────────┒┎────────────────────╯
+╭─ Projection ─────────┚┖────────────────────╮
+│ Projections: run_id, model, class_name,    │
+│              CAST(confidence AS DOUBLE),   │
+│              confidence >= 0.5             │
+│ 4,876,407 rows                      40.0ms │
+╰──────────────────────┒┎────────────────────╯
+╭─ Projection ─────────┚┖────────────────────╮
+│ Projections:                               │
+│ CAST(#0 AS TINYINT),                       │
+│ __internal_compress_string_ubigint(#1),    │
+│ __internal_compress_string_uhugeint(#2),   │
+│ #3                                         │
+│ 4,876,407 rows                      20.0ms │
+╰──────────────────────┒┎────────────────────╯
+╭─ Table Scan ─────────┚┖────────────────────╮
+│ Table: L.main.detections                   │
+│ Type: Sequential Scan                      │
+│ Projections: run_id, model, class_name,    │
+│              confidence                    │
+│ Row Groups Scanned: 42 / 42                │
+│ 4,876,407 rows                      90.0ms │
+╰────────────────────────────────────────────╯
+
+======================================================================
+
+-- Q4: Time window
+SELECT date_trunc('hour', detected_at) AS hour,
+       count(*)                        AS n,
+       avg(confidence)                 AS avg_conf
+FROM detections
+WHERE detected_at >= TIMESTAMP '2026-03-06 00:00:00'
+  AND detected_at <  TIMESTAMP '2026-03-07 00:00:00'
+GROUP BY date_trunc('hour', detected_at)
+ORDER BY hour;
+
+╭─ Summary ───────────╮
+│ Total Time: 0.0137s │
+│ Data Read:   2.3 MB │
+╰─────────────────────╯
+╭─ Order By ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Order By: hour ASC                                                                                     │
+│ 7 rows                                                                                             0µs │
+╰────────────────────────────────────────────────────┬───────────────────────────────────────────────────╯
+╭─ Hash Group By ────────────────────────────────────┴───────────────────────────────────────────────────╮
+│ Groups: #0                                                                                             │
+│ Aggregates: count_star(), avg(#1)                                                                      │
+│ 7 rows                                                                                          10.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Projection ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Projections:                                                                                           │
+│ date_trunc('hour', detected_at), CAST(confidence AS DOUBLE)                                            │
+│ 541,692 rows                                                                                    20.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Table Scan ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Table: L.main.detections                                                                               │
+│ Type: Sequential Scan                                                                                  │
+│ Projections: detected_at, confidence                                                                   │
+│ Filters:                                                                                               │
+│ (detected_at >= '2026-03-06 00:00:00'::TIMESTAMP) AND (detected_at < '2026-03-07 00:00:00'::TIMESTAMP) │
+│ Row Groups Scanned: 6 / 42                                                                             │
+│ 541,692 rows                                                                                    10.0ms │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================

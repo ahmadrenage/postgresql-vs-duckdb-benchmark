@@ -1,0 +1,28 @@
+# Local Python and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+
+# Generated datasets, databases and local experiments
+data/*.csv
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+runs/
+verification/
+
+# Local reports
+/report/

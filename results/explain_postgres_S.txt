@@ -1,0 +1,112 @@
+-- Q1: Filter by class and confidence
+SELECT image_id, class_name, confidence, x, y, w, h
+FROM detections
+WHERE class_name = 'tricycle'
+  AND confidence >= CAST(0.8 AS REAL);
+
+Seq Scan on detections  (cost=0.00..2664.16 rows=210 width=30) (actual time=0.051..17.810 rows=200.00 loops=1)
+  Filter: ((confidence >= '0.8'::real) AND ((class_name)::text = 'tricycle'::text))
+  Rows Removed by Filter: 91011
+  Buffers: shared hit=1296
+Planning:
+  Buffers: shared hit=85 read=1 dirtied=1
+Planning Time: 2.879 ms
+Execution Time: 17.881 ms
+
+======================================================================
+
+-- Q2: Top-3 per image
+SELECT image_id, class_name, confidence
+FROM (
+    SELECT image_id, class_name, confidence,
+           row_number() OVER (PARTITION BY image_id ORDER BY confidence DESC, det_id) AS rn
+    FROM detections
+    WHERE run_id = 1
+) AS t
+WHERE rn <= 3;
+
+Subquery Scan on t  (cost=5768.18..7174.44 rows=43270 width=14) (actual time=44.218..59.175 rows=2993.00 loops=1)
+  Buffers: shared hit=1305
+  ->  WindowAgg  (cost=5768.18..6741.74 rows=43270 width=30) (actual time=44.212..58.637 rows=2993.00 loops=1)
+        Window: w1 AS (PARTITION BY detections.image_id ORDER BY detections.confidence, detections.det_id ROWS UNBOUNDED PRECEDING)
+        Run Condition: (row_number() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=1305
+        ->  Sort  (cost=5768.16..5876.34 rows=43270 width=22) (actual time=44.147..48.101 rows=43294.00 loops=1)
+              Sort Key: detections.image_id, detections.confidence DESC, detections.det_id
+              Sort Method: quicksort  Memory: 3269kB
+              Buffers: shared hit=1305
+              ->  Seq Scan on detections  (cost=0.00..2436.14 rows=43270 width=22) (actual time=0.058..21.559 rows=43294.00 loops=1)
+                    Filter: (run_id = 1)
+                    Rows Removed by Filter: 47917
+                    Buffers: shared hit=1296
+Planning:
+  Buffers: shared hit=101 read=3
+Planning Time: 4.918 ms
+Execution Time: 60.151 ms
+
+======================================================================
+
+-- Q3: Aggregates by run and model
+SELECT run_id, model, class_name,
+       count(*)                                  AS n,
+       avg(confidence)                           AS avg_conf,
+       count(*) FILTER (WHERE confidence >= 0.5) AS n_conf50
+FROM detections
+GROUP BY run_id, model, class_name
+ORDER BY run_id, class_name;
+
+Finalize GroupAggregate  (cost=3772.95..3782.22 rows=40 width=41) (actual time=152.768..162.599 rows=20.00 loops=1)
+  Group Key: run_id, class_name, model
+  Buffers: shared hit=1311
+  ->  Gather Merge  (cost=3772.95..3780.70 rows=68 width=65) (actual time=152.742..162.556 rows=20.00 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=1311
+        ->  Sort  (cost=2772.94..2773.04 rows=40 width=65) (actual time=34.563..34.565 rows=10.00 loops=2)
+              Sort Key: run_id, class_name, model
+              Sort Method: quicksort  Memory: 27kB
+              Buffers: shared hit=1311
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=2771.48..2771.88 rows=40 width=65) (actual time=34.477..34.482 rows=10.00 loops=2)
+                    Group Key: run_id, class_name, model
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=1296
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    ->  Parallel Seq Scan on detections  (cost=0.00..1832.54 rows=53654 width=21) (actual time=0.012..6.817 rows=45605.50 loops=2)
+                          Buffers: shared hit=1296
+Planning:
+  Buffers: shared hit=115 read=3
+Planning Time: 4.045 ms
+Execution Time: 162.847 ms
+
+======================================================================
+
+-- Q4: Time window
+SELECT date_trunc('hour', detected_at) AS hour,
+       count(*)                        AS n,
+       avg(confidence)                 AS avg_conf
+FROM detections
+WHERE detected_at >= TIMESTAMP '2026-03-02 00:00:00'
+  AND detected_at <  TIMESTAMP '2026-03-03 00:00:00'
+GROUP BY date_trunc('hour', detected_at)
+ORDER BY hour;
+
+Sort  (cost=7471.45..7588.38 rows=46771 width=24) (actual time=48.390..48.391 rows=2.00 loops=1)
+  Sort Key: (date_trunc('hour'::text, detected_at))
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1299
+  ->  HashAggregate  (cost=3142.02..3843.58 rows=46771 width=24) (actual time=48.289..48.332 rows=2.00 loops=1)
+        Group Key: date_trunc('hour'::text, detected_at)
+        Batches: 1  Memory Usage: 545kB
+        Buffers: shared hit=1296
+        ->  Seq Scan on detections  (cost=0.00..2783.63 rows=47785 width=12) (actual time=10.079..34.787 rows=47917.00 loops=1)
+              Filter: ((detected_at >= '2026-03-02 00:00:00'::timestamp without time zone) AND (detected_at < '2026-03-03 00:00:00'::timestamp without time zone))
+              Rows Removed by Filter: 43294
+              Buffers: shared hit=1296
+Planning:
+  Buffers: shared hit=103 read=1
+Planning Time: 4.784 ms
+Execution Time: 48.911 ms
+
+======================================================================

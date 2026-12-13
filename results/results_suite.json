@@ -1,0 +1,1804 @@
+{
+  "method_version": 2,
+  "dataset": "L",
+  "rows": 4876407,
+  "env": {
+    "host": "Ahmad",
+    "os": "Windows 10",
+    "cpu_count": 8,
+    "ram_gb": null,
+    "python": "3.12.10"
+  },
+  "settings": {
+    "repeats": 5,
+    "fast_repeats": 30,
+    "lookups": 1000,
+    "inserts": 1000,
+    "updates": 500,
+    "batch": 5000,
+    "clients": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "client_reads": 1000,
+    "client_writes": 200
+  },
+  "postgresql_version": "PostgreSQL 18.6",
+  "postgresql": {
+    "workloads": {
+      "E1": {
+        "untuned": 56.18929070000013,
+        "tuned": 86.51378679999925
+      },
+      "E2": {
+        "untuned": 650.903552,
+        "tuned": 928.677888
+      },
+      "A1": {
+        "untuned": 1276.182,
+        "tuned": 1341.181
+      },
+      "A2": {
+        "untuned": 596.501,
+        "tuned": 598.317
+      },
+      "A3": {
+        "untuned": 746.39,
+        "tuned": 574.582
+      },
+      "B1": {
+        "untuned": 439.711,
+        "tuned": 23.533
+      },
+      "B3": {
+        "untuned": 467.4665,
+        "tuned": 2.8040000000000003
+      },
+      "B2": {
+        "untuned": 374.349,
+        "tuned": 1.436
+      },
+      "B4": {
+        "untuned": 0.29,
+        "tuned": 0.278
+      },
+      "C1": {
+        "untuned": 0.423,
+        "tuned": 0.372
+      },
+      "C2": {
+        "untuned": 0.539,
+        "tuned": 0.661
+      },
+      "C3": {
+        "untuned": null,
+        "tuned": 265.092
+      },
+      "D1": {
+        "untuned": null,
+        "tuned": 0.08375972499993622
+      },
+      "D2": {
+        "untuned": null,
+        "tuned": 0.12159074999999575
+      },
+      "C4": {
+        "untuned": null,
+        "tuned": 2273.526
+      }
+    },
+    "detail": {
+      "E1.untuned": {
+        "copy_s": 52.67722450000019,
+        "finish_s": 3.5120661999999356,
+        "build_s": 0
+      },
+      "A1.untuned": {
+        "median": 1.276182,
+        "min": 1.194567,
+        "max": 1.396636,
+        "runs": 5,
+        "first": 1.3851069999999999,
+        "all": [
+          1.3851069999999999,
+          1.396636,
+          1.287148,
+          1.276182,
+          1.2659690000000001,
+          1.194567
+        ]
+      },
+      "A2.untuned": {
+        "median": 0.596501,
+        "min": 0.5796849999999999,
+        "max": 0.6273139999999999,
+        "runs": 5,
+        "first": 0.761563,
+        "all": [
+          0.761563,
+          0.625101,
+          0.596501,
+          0.5796849999999999,
+          0.584656,
+          0.6273139999999999
+        ]
+      },
+      "A3.untuned": {
+        "median": 0.74639,
+        "min": 0.692029,
+        "max": 0.765269,
+        "runs": 5,
+        "first": 0.759177,
+        "all": [
+          0.759177,
+          0.74639,
+          0.692029,
+          0.7480549999999999,
+          0.745778,
+          0.765269
+        ]
+      },
+      "B1.untuned": {
+        "median": 0.439711,
+        "min": 0.402666,
+        "max": 0.492184,
+        "runs": 5,
+        "first": 0.420058,
+        "all": [
+          0.420058,
+          0.402666,
+          0.419851,
+          0.439711,
+          0.492184,
+          0.472119
+        ]
+      },
+      "B3.untuned": {
+        "median": 0.4674665,
+        "min": 0.424848,
+        "max": 0.5462480000000001,
+        "runs": 30,
+        "first": 0.504773,
+        "all": [
+          0.504773,
+          0.45732,
+          0.474024,
+          0.454195,
+          0.513673,
+          0.485274,
+          0.45614699999999997,
+          0.46618400000000004,
+          0.504623,
+          0.44726,
+          0.44321699999999997,
+          0.498618,
+          0.475341,
+          0.463858,
+          0.46850400000000003,
+          0.44659,
+          0.474284,
+          0.533586,
+          0.512818,
+          0.466429,
+          0.50669,
+          0.47621600000000003,
+          0.455548,
+          0.5462480000000001,
+          0.459777,
+          0.483676,
+          0.424848,
+          0.446513,
+          0.464933,
+          0.450954,
+          0.484836
+        ]
+      },
+      "B2.untuned": [
+        {
+          "image_id": 2491,
+          "rows": 411,
+          "median_ms": 378.35799999999995,
+          "timing_s": {
+            "median": 0.37835799999999997,
+            "min": 0.339474,
+            "max": 0.6548390000000001,
+            "runs": 30,
+            "first": 0.389414,
+            "all": [
+              0.389414,
+              0.36852300000000004,
+              0.36462900000000004,
+              0.352853,
+              0.339474,
+              0.344537,
+              0.375073,
+              0.369953,
+              0.378293,
+              0.345382,
+              0.360206,
+              0.36648200000000003,
+              0.35682400000000003,
+              0.35811200000000004,
+              0.361327,
+              0.42441199999999996,
+              0.371351,
+              0.378423,
+              0.411969,
+              0.433798,
+              0.448123,
+              0.395428,
+              0.6548390000000001,
+              0.478565,
+              0.44626499999999997,
+              0.503716,
+              0.470142,
+              0.42934100000000003,
+              0.38533,
+              0.43324,
+              0.43192200000000003
+            ]
+          }
+        },
+        {
+          "image_id": 3267,
+          "rows": 719,
+          "median_ms": 374.349,
+          "timing_s": {
+            "median": 0.374349,
+            "min": 0.341312,
+            "max": 0.540332,
+            "runs": 30,
+            "first": 0.375092,
+            "all": [
+              0.375092,
+              0.365707,
+              0.367659,
+              0.367409,
+              0.377072,
+              0.35093799999999997,
+              0.37162599999999996,
+              0.367502,
+              0.357951,
+              0.352673,
+              0.347726,
+              0.34930700000000003,
+              0.341312,
+              0.36231599999999997,
+              0.363553,
+              0.38326299999999996,
+              0.392415,
+              0.466781,
+              0.41672899999999996,
+              0.429697,
+              0.43314400000000003,
+              0.435747,
+              0.437458,
+              0.450129,
+              0.46346699999999996,
+              0.379467,
+              0.35959399999999997,
+              0.36601,
+              0.471005,
+              0.540332,
+              0.474091
+            ]
+          }
+        },
+        {
+          "image_id": 960,
+          "rows": 2628,
+          "median_ms": 371.667,
+          "timing_s": {
+            "median": 0.37166699999999997,
+            "min": 0.324,
+            "max": 0.521953,
+            "runs": 30,
+            "first": 0.40662,
+            "all": [
+              0.40662,
+              0.5028210000000001,
+              0.405571,
+              0.458642,
+              0.521953,
+              0.482359,
+              0.43238499999999996,
+              0.45707400000000004,
+              0.40504,
+              0.37985599999999997,
+              0.339524,
+              0.348084,
+              0.36729700000000004,
+              0.367457,
+              0.37297399999999997,
+              0.324,
+              0.35505000000000003,
+              0.37036,
+              0.35739499999999996,
+              0.344394,
+              0.383869,
+              0.369134,
+              0.375286,
+              0.376759,
+              0.332966,
+              0.358404,
+              0.35525999999999996,
+              0.35852300000000004,
+              0.37544,
+              0.390765,
+              0.367966
+            ]
+          }
+        }
+      ],
+      "B4.untuned": {
+        "n": 1000,
+        "median_ms": 0.29,
+        "p95_ms": 0.383,
+        "mean_ms": 0.302478,
+        "ops_per_s": 3306.0255621896467
+      },
+      "C1.untuned": {
+        "n": 1000,
+        "median_ms": 0.423,
+        "p95_ms": 0.511,
+        "mean_ms": 0.428894,
+        "ops_per_s": 2331.578431966873
+      },
+      "C2.untuned": {
+        "n": 500,
+        "median_ms": 0.539,
+        "p95_ms": 0.751,
+        "mean_ms": 0.591848,
+        "ops_per_s": 1689.6230113137156
+      },
+      "E1.tuned": {
+        "copy_s": 55.463551599999846,
+        "finish_s": 4.021426100000099,
+        "build_s": 27.028809099999307
+      },
+      "A1.tuned": {
+        "median": 1.341181,
+        "min": 1.315986,
+        "max": 1.443094,
+        "runs": 5,
+        "first": 1.207969,
+        "all": [
+          1.207969,
+          1.371076,
+          1.317987,
+          1.341181,
+          1.443094,
+          1.315986
+        ]
+      },
+      "A2.tuned": {
+        "median": 0.598317,
+        "min": 0.574273,
+        "max": 0.620284,
+        "runs": 5,
+        "first": 0.6250460000000001,
+        "all": [
+          0.6250460000000001,
+          0.59584,
+          0.620284,
+          0.609822,
+          0.574273,
+          0.598317
+        ]
+      },
+      "A3.tuned": {
+        "median": 0.574582,
+        "min": 0.561886,
+        "max": 0.647409,
+        "runs": 5,
+        "first": 0.612187,
+        "all": [
+          0.612187,
+          0.588877,
+          0.647409,
+          0.561886,
+          0.573472,
+          0.574582
+        ]
+      },
+      "B1.tuned": {
+        "median": 0.023533000000000002,
+        "min": 0.023288,
+        "max": 0.025588999999999997,
+        "runs": 5,
+        "first": 0.058931,
+        "all": [
+          0.058931,
+          0.025588999999999997,
+          0.023533000000000002,
+          0.023304,
+          0.023288,
+          0.023539
+        ]
+      },
+      "B3.tuned": {
+        "median": 0.002804,
+        "min": 0.002507,
+        "max": 0.003105,
+        "runs": 30,
+        "first": 0.015499,
+        "all": [
+          0.015499,
+          0.003039,
+          0.0029660000000000003,
+          0.002698,
+          0.002746,
+          0.0029519999999999998,
+          0.002696,
+          0.00265,
+          0.0026520000000000003,
+          0.003098,
+          0.003012,
+          0.002634,
+          0.0025710000000000004,
+          0.003088,
+          0.003069,
+          0.002875,
+          0.0025710000000000004,
+          0.003041,
+          0.003061,
+          0.002816,
+          0.002575,
+          0.003078,
+          0.003105,
+          0.002918,
+          0.002507,
+          0.002749,
+          0.0027919999999999998,
+          0.002507,
+          0.002522,
+          0.0027530000000000002,
+          0.0029860000000000004
+        ]
+      },
+      "B2.tuned": [
+        {
+          "image_id": 2491,
+          "rows": 411,
+          "median_ms": 1.0379999999999998,
+          "timing_s": {
+            "median": 0.0010379999999999999,
+            "min": 0.000815,
+            "max": 0.001678,
+            "runs": 30,
+            "first": 0.0033940000000000003,
+            "all": [
+              0.0033940000000000003,
+              0.000897,
+              0.000869,
+              0.0009180000000000001,
+              0.000861,
+              0.001085,
+              0.001254,
+              0.001181,
+              0.001089,
+              0.0010129999999999998,
+              0.0008539999999999999,
+              0.0009040000000000001,
+              0.001204,
+              0.001067,
+              0.00091,
+              0.0016359999999999999,
+              0.001191,
+              0.001467,
+              0.0012230000000000001,
+              0.001071,
+              0.000958,
+              0.000891,
+              0.000864,
+              0.000906,
+              0.001678,
+              0.001071,
+              0.001119,
+              0.001063,
+              0.000829,
+              0.000815,
+              0.000842
+            ]
+          }
+        },
+        {
+          "image_id": 3267,
+          "rows": 719,
+          "median_ms": 1.436,
+          "timing_s": {
+            "median": 0.001436,
+            "min": 0.001168,
+            "max": 0.001841,
+            "runs": 30,
+            "first": 0.001648,
+            "all": [
+              0.001648,
+              0.001168,
+              0.0016899999999999999,
+              0.0015840000000000001,
+              0.001433,
+              0.001469,
+              0.001504,
+              0.001296,
+              0.001439,
+              0.001563,
+              0.001509,
+              0.0014039999999999999,
+              0.00128,
+              0.001239,
+              0.001236,
+              0.001788,
+              0.001841,
+              0.001571,
+              0.0012900000000000001,
+              0.00128,
+              0.0012629999999999998,
+              0.001444,
+              0.0014910000000000001,
+              0.001445,
+              0.001355,
+              0.001246,
+              0.001237,
+              0.001234,
+              0.0013859999999999999,
+              0.00145,
+              0.0015609999999999999
+            ]
+          }
+        },
+        {
+          "image_id": 960,
+          "rows": 2628,
+          "median_ms": 4.154,
+          "timing_s": {
+            "median": 0.004154,
+            "min": 0.003826,
+            "max": 0.004694,
+            "runs": 30,
+            "first": 0.005144,
+            "all": [
+              0.005144,
+              0.004197,
+              0.00395,
+              0.004599,
+              0.004069,
+              0.004044,
+              0.004138,
+              0.003826,
+              0.004095,
+              0.004021,
+              0.00439,
+              0.004362,
+              0.004256,
+              0.003953,
+              0.004261999999999999,
+              0.003986,
+              0.004694,
+              0.004384000000000001,
+              0.004393,
+              0.0038929999999999998,
+              0.003945,
+              0.004269,
+              0.003926,
+              0.004255,
+              0.00412,
+              0.004197,
+              0.003961,
+              0.004398,
+              0.003961,
+              0.00417,
+              0.004445999999999999
+            ]
+          }
+        }
+      ],
+      "B4.tuned": {
+        "n": 1000,
+        "median_ms": 0.278,
+        "p95_ms": 0.37,
+        "mean_ms": 0.289424,
+        "ops_per_s": 3455.1384819503564
+      },
+      "C1.tuned": {
+        "n": 1000,
+        "median_ms": 0.372,
+        "p95_ms": 0.561,
+        "mean_ms": 0.406508,
+        "ops_per_s": 2459.976187430506
+      },
+      "C2.tuned": {
+        "n": 500,
+        "median_ms": 0.661,
+        "p95_ms": 1.064,
+        "mean_ms": 0.743968,
+        "ops_per_s": 1344.143834143404
+      },
+      "C3.tuned": {
+        "median": 0.265092,
+        "min": 0.255249,
+        "max": 0.304554,
+        "runs": 5,
+        "rows": 5000
+      },
+      "D1.tuned": {
+        "clients": 8
+      },
+      "D2.tuned": {
+        "clients": 8
+      },
+      "C4.tuned": {
+        "rows": 498972
+      }
+    },
+    "checks": {
+      "untuned": {
+        "A1": {
+          "rows": 100,
+          "sha256": "4975122858028c415fbf9005b546e274b57929d6cb2cdd911dec49f980a735ad"
+        },
+        "A2": {
+          "rows": 15000,
+          "sha256": "29285e5e6b1d2bc08eba57f85f3676e032ba526f840117dda032c2e4fc61d738"
+        },
+        "A3": {
+          "rows": 7,
+          "sha256": "bf6f947f345b744559d95702575022499069ca4ac79e187ae1dedfa020a36991"
+        },
+        "B1": {
+          "rows": 7824,
+          "sha256": "77b227392ef37b8bc115484a69a3e4844c9e6b180c17913ddcdbd4b178de28bc"
+        },
+        "B3": {
+          "rows": 2054,
+          "sha256": "6c2ed55dbb04f0a31507b1221b7cef28de0411f8ce7aa048afec1335c1790343"
+        },
+        "B2.1": {
+          "rows": 411,
+          "sha256": "3c3d191d724e2b69f3ac02a5e6d8d4e831ea3ab309f0cfb75631190bbfa8cdc7"
+        },
+        "B2.2": {
+          "rows": 719,
+          "sha256": "648f4eecc237eea6f3b8fd0b2e76124ebdc149593c9c08f4c153a25a5fcaeaa3"
+        },
+        "B2.3": {
+          "rows": 2628,
+          "sha256": "bdb1144afc37396da9d3da493b399f04eec30c3607f27c3dfd01ca26ba0042cc"
+        }
+      },
+      "tuned": {
+        "A1": {
+          "rows": 100,
+          "sha256": "4975122858028c415fbf9005b546e274b57929d6cb2cdd911dec49f980a735ad"
+        },
+        "A2": {
+          "rows": 15000,
+          "sha256": "29285e5e6b1d2bc08eba57f85f3676e032ba526f840117dda032c2e4fc61d738"
+        },
+        "A3": {
+          "rows": 7,
+          "sha256": "bf6f947f345b744559d95702575022499069ca4ac79e187ae1dedfa020a36991"
+        },
+        "B1": {
+          "rows": 7824,
+          "sha256": "77b227392ef37b8bc115484a69a3e4844c9e6b180c17913ddcdbd4b178de28bc"
+        },
+        "B3": {
+          "rows": 2054,
+          "sha256": "6c2ed55dbb04f0a31507b1221b7cef28de0411f8ce7aa048afec1335c1790343"
+        },
+        "B2.1": {
+          "rows": 411,
+          "sha256": "3c3d191d724e2b69f3ac02a5e6d8d4e831ea3ab309f0cfb75631190bbfa8cdc7"
+        },
+        "B2.2": {
+          "rows": 719,
+          "sha256": "648f4eecc237eea6f3b8fd0b2e76124ebdc149593c9c08f4c153a25a5fcaeaa3"
+        },
+        "B2.3": {
+          "rows": 2628,
+          "sha256": "bdb1144afc37396da9d3da493b399f04eec30c3607f27c3dfd01ca26ba0042cc"
+        }
+      }
+    },
+    "starts": {
+      "untuned": {
+        "rows": 4876407,
+        "min_det_id": 1,
+        "max_det_id": 4876407
+      },
+      "tuned": {
+        "rows": 4876407,
+        "min_det_id": 1,
+        "max_det_id": 4876407
+      }
+    },
+    "plans": {
+      "untuned": {
+        "A3": "GroupAggregate  (cost=121774.07..196187.27 rows=528599 width=24) (actual time=608.090..800.738 rows=7.00 loops=1)\n  Group Key: (date_trunc('hour'::text, detected_at))\n  Buffers: shared hit=14999 read=51139, temp read=1464 written=1471\n  ->  Gather Merge  (cost=121774.07..184235.97 rows=536308 width=12) (actual time=580.540..717.896 rows=541692.00 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=14999 read=51139, temp read=1464 written=1471\n        ->  Sort  (cost=120774.04..121332.70 rows=223462 width=12) (actual time=538.311..559.394 rows=180564.00 loops=3)\n              Sort Key: (date_trunc('hour'::text, detected_at))\n              Sort Method: external merge  Disk: 3528kB\n              Buffers: shared hit=14999 read=51139, temp read=1464 written=1471\n              Worker 0:  Sort Method: external merge  Disk: 3328kB\n              Worker 1:  Sort Method: external merge  Disk: 4856kB\n              ->  Parallel Seq Scan on detections  (cost=0.00..97097.81 rows=223462 width=12) (actual time=221.075..484.563 rows=180564.00 loops=3)\n                    Filter: ((detected_at >= '2026-03-06 00:00:00'::timestamp without time zone) AND (detected_at < '2026-03-07 00:00:00'::timestamp without time zone))\n                    Rows Removed by Filter: 1444905\n                    Buffers: shared hit=14925 read=51139\nPlanning:\n  Buffers: shared hit=92 read=12\nPlanning Time: 5.759 ms\nExecution Time: 809.688 ms",
+        "B1": "Gather  (cost=1000.00..98233.76 rows=6946 width=30) (actual time=1.536..446.479 rows=7824.00 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=14902 read=51162\n  ->  Parallel Seq Scan on detections  (cost=0.00..96539.16 rows=2894 width=30) (actual time=1.475..364.710 rows=2608.00 loops=3)\n        Filter: ((confidence >= '0.8'::real) AND ((class_name)::text = 'awning-tricycle'::text))\n        Rows Removed by Filter: 1622861\n        Buffers: shared hit=14902 read=51162\nPlanning:\n  Buffers: shared hit=86\nPlanning Time: 2.073 ms\nExecution Time: 447.217 ms",
+        "B3": "Gather  (cost=1000.00..97670.06 rows=1309 width=18) (actual time=535.199..546.851 rows=2054.00 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=15184 read=50880\n  ->  Parallel Seq Scan on detections  (cost=0.00..96539.16 rows=545 width=18) (actual time=400.931..401.577 rows=684.67 loops=3)\n        Filter: ((detected_at >= '2026-03-06 09:20:00'::timestamp without time zone) AND (detected_at < '2026-03-06 09:21:00'::timestamp without time zone))\n        Rows Removed by Filter: 1624784\n        Buffers: shared hit=15184 read=50880\nPlanning:\n  Buffers: shared hit=68\nPlanning Time: 1.926 ms\nExecution Time: 547.072 ms",
+        "B2.1": "Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=48.308..378.186 rows=411.00 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=15466 read=50598\n  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=115.085..331.236 rows=137.00 loops=3)\n        Filter: (image_id = 2491)\n        Rows Removed by Filter: 1625332\n        Buffers: shared hit=15466 read=50598\nPlanning:\n  Buffers: shared hit=84\nPlanning Time: 2.215 ms\nExecution Time: 378.342 ms",
+        "B2.2": "Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=60.040..396.773 rows=719.00 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=15748 read=50316\n  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=66.711..343.301 rows=239.67 loops=3)\n        Filter: (image_id = 3267)\n        Rows Removed by Filter: 1625229\n        Buffers: shared hit=15748 read=50316\nPlanning:\n  Buffers: shared hit=84\nPlanning Time: 2.467 ms\nExecution Time: 397.000 ms",
+        "B2.3": "Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=20.435..432.689 rows=2628.00 loops=1)\n  Workers Planned: 2\n  Workers Launched: 2\n  Buffers: shared hit=15904 read=50160 written=1\n  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=66.437..314.187 rows=876.00 loops=3)\n        Filter: (image_id = 960)\n        Rows Removed by Filter: 1624593\n        Buffers: shared hit=15904 read=50160 written=1\nPlanning:\n  Buffers: shared hit=84\nPlanning Time: 2.207 ms\nExecution Time: 432.999 ms",
+        "B4": "Index Scan using detections_pkey on detections  (cost=0.43..8.45 rows=1 width=74) (actual time=0.096..0.097 rows=1.00 loops=1)\n  Index Cond: (det_id = 933913)\n  Index Searches: 1\n  Buffers: shared hit=6 read=1\nPlanning:\n  Buffers: shared hit=96 read=1\nPlanning Time: 2.731 ms\nExecution Time: 0.243 ms"
+      },
+      "tuned": {
+        "A3": "GroupAggregate  (cost=85405.99..98740.09 rows=530992 width=24) (actual time=531.427..668.127 rows=7.00 loops=1)\n  Group Key: (date_trunc('hour'::text, detected_at))\n  Buffers: shared hit=309086, temp read=1463 written=1470\n  ->  Sort  (cost=85405.99..86748.30 rows=536922 width=12) (actual time=508.840..572.970 rows=541692.00 loops=1)\n        Sort Key: (date_trunc('hour'::text, detected_at))\n        Sort Method: external merge  Disk: 11704kB\n        Buffers: shared hit=309086, temp read=1463 written=1470\n        ->  Index Scan using idx_det_time on detections  (cost=0.43..25129.18 rows=536922 width=12) (actual time=0.052..390.520 rows=541692.00 loops=1)\n              Index Cond: ((detected_at >= '2026-03-06 00:00:00'::timestamp without time zone) AND (detected_at < '2026-03-07 00:00:00'::timestamp without time zone))\n              Index Searches: 1\n              Buffers: shared hit=309083\nPlanning:\n  Buffers: shared hit=177 read=9\nPlanning Time: 7.571 ms\nExecution Time: 678.474 ms",
+        "B1": "Bitmap Heap Scan on detections  (cost=188.24..22357.74 rows=7786 width=30) (actual time=3.009..34.121 rows=7824.00 loops=1)\n  Recheck Cond: (((class_name)::text = 'awning-tricycle'::text) AND (confidence >= '0.8'::real))\n  Heap Blocks: exact=7300\n  Buffers: shared hit=7341\n  ->  Bitmap Index Scan on idx_det_class_conf  (cost=0.00..186.29 rows=7786 width=0) (actual time=1.976..1.977 rows=7824.00 loops=1)\n        Index Cond: (((class_name)::text = 'awning-tricycle'::text) AND (confidence >= '0.8'::real))\n        Index Searches: 1\n        Buffers: shared hit=41\nPlanning:\n  Buffers: shared hit=151\nPlanning Time: 6.337 ms\nExecution Time: 34.760 ms",
+        "B3": "Index Scan using idx_det_time on detections  (cost=0.43..67.77 rows=1417 width=18) (actual time=0.070..1.350 rows=2054.00 loops=1)\n  Index Cond: ((detected_at >= '2026-03-06 09:20:00'::timestamp without time zone) AND (detected_at < '2026-03-06 09:21:00'::timestamp without time zone))\n  Index Searches: 1\n  Buffers: shared hit=1598\nPlanning:\n  Buffers: shared hit=133\nPlanning Time: 4.879 ms\nExecution Time: 1.646 ms",
+        "B2.1": "Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.101..0.295 rows=411.00 loops=1)\n  Recheck Cond: (image_id = 2491)\n  Heap Blocks: exact=14\n  Buffers: shared hit=17\n  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.046..0.046 rows=411.00 loops=1)\n        Index Cond: (image_id = 2491)\n        Index Searches: 1\n        Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=149\nPlanning Time: 6.154 ms\nExecution Time: 0.506 ms",
+        "B2.2": "Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.107..0.401 rows=719.00 loops=1)\n  Recheck Cond: (image_id = 3267)\n  Heap Blocks: exact=19\n  Buffers: shared hit=23\n  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.065..0.065 rows=719.00 loops=1)\n        Index Cond: (image_id = 3267)\n        Index Searches: 1\n        Buffers: shared hit=4\nPlanning:\n  Buffers: shared hit=149\nPlanning Time: 6.353 ms\nExecution Time: 0.615 ms",
+        "B2.3": "Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.153..1.039 rows=2628.00 loops=1)\n  Recheck Cond: (image_id = 960)\n  Heap Blocks: exact=46\n  Buffers: shared hit=51\n  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.109..0.110 rows=2628.00 loops=1)\n        Index Cond: (image_id = 960)\n        Index Searches: 1\n        Buffers: shared hit=5\nPlanning:\n  Buffers: shared hit=149\nPlanning Time: 4.801 ms\nExecution Time: 1.304 ms",
+        "B4": "Index Scan using detections_pkey on detections  (cost=0.43..8.45 rows=1 width=74) (actual time=0.121..0.123 rows=1.00 loops=1)\n  Index Cond: (det_id = 933913)\n  Index Searches: 1\n  Buffers: shared hit=6 read=1\nPlanning:\n  Buffers: shared hit=157 read=1\nPlanning Time: 4.531 ms\nExecution Time: 0.299 ms"
+      }
+    },
+    "concurrency": {
+      "read": {
+        "1": {
+          "clients": 1,
+          "readers": 1,
+          "writers": 0,
+          "wall_s": 0.3677912000002834,
+          "ops": 1000,
+          "ops_per_s": 2718.934003856616,
+          "read_ops": 1000,
+          "write_ops": 0,
+          "reads_per_s": 2718.934003856616,
+          "writes_per_s": 0.0
+        },
+        "2": {
+          "clients": 2,
+          "readers": 2,
+          "writers": 0,
+          "wall_s": 0.35062270000071294,
+          "ops": 2000,
+          "ops_per_s": 5704.137239248723,
+          "read_ops": 2000,
+          "write_ops": 0,
+          "reads_per_s": 5704.137239248723,
+          "writes_per_s": 0.0
+        },
+        "4": {
+          "clients": 4,
+          "readers": 4,
+          "writers": 0,
+          "wall_s": 0.40909150000061345,
+          "ops": 4000,
+          "ops_per_s": 9777.763654326725,
+          "read_ops": 4000,
+          "write_ops": 0,
+          "reads_per_s": 9777.763654326725,
+          "writes_per_s": 0.0
+        },
+        "8": {
+          "clients": 8,
+          "readers": 8,
+          "writers": 0,
+          "wall_s": 0.6700777999994898,
+          "ops": 8000,
+          "ops_per_s": 11938.912168118524,
+          "read_ops": 8000,
+          "write_ops": 0,
+          "reads_per_s": 11938.912168118524,
+          "writes_per_s": 0.0
+        }
+      },
+      "write": {
+        "1": {
+          "clients": 1,
+          "readers": 0,
+          "writers": 1,
+          "wall_s": 0.11188200000015058,
+          "ops": 200,
+          "ops_per_s": 1787.5976475190898,
+          "read_ops": 0,
+          "write_ops": 200,
+          "reads_per_s": 0.0,
+          "writes_per_s": 1787.5976475190898
+        },
+        "2": {
+          "clients": 2,
+          "readers": 0,
+          "writers": 2,
+          "wall_s": 0.10165139999935491,
+          "ops": 400,
+          "ops_per_s": 3935.017127187018,
+          "read_ops": 0,
+          "write_ops": 400,
+          "reads_per_s": 0.0,
+          "writes_per_s": 3935.017127187018
+        },
+        "4": {
+          "clients": 4,
+          "readers": 0,
+          "writers": 4,
+          "wall_s": 0.12684189999981754,
+          "ops": 800,
+          "ops_per_s": 6307.064148370143,
+          "read_ops": 0,
+          "write_ops": 800,
+          "reads_per_s": 0.0,
+          "writes_per_s": 6307.064148370143
+        },
+        "8": {
+          "clients": 8,
+          "readers": 0,
+          "writers": 8,
+          "wall_s": 0.1945451999999932,
+          "ops": 1600,
+          "ops_per_s": 8224.30982620006,
+          "read_ops": 0,
+          "write_ops": 1600,
+          "reads_per_s": 0.0,
+          "writes_per_s": 8224.30982620006
+        }
+      },
+      "mixed": {
+        "2": {
+          "clients": 2,
+          "readers": 1,
+          "writers": 1,
+          "wall_s": 0.36685190000025614,
+          "ops": 1200,
+          "ops_per_s": 3271.0747852175828,
+          "read_ops": 1000,
+          "write_ops": 200,
+          "reads_per_s": 2725.895654347986,
+          "writes_per_s": 545.1791308695971
+        },
+        "4": {
+          "clients": 4,
+          "readers": 2,
+          "writers": 2,
+          "wall_s": 0.36832570000024134,
+          "ops": 2400,
+          "ops_per_s": 6515.972140956842,
+          "read_ops": 2000,
+          "write_ops": 400,
+          "reads_per_s": 5429.976784130701,
+          "writes_per_s": 1085.9953568261403
+        },
+        "8": {
+          "clients": 8,
+          "readers": 4,
+          "writers": 4,
+          "wall_s": 0.4464178999996875,
+          "ops": 4800,
+          "ops_per_s": 10752.25702195938,
+          "read_ops": 4000,
+          "write_ops": 800,
+          "reads_per_s": 8960.21418496615,
+          "writes_per_s": 1792.04283699323
+        }
+      }
+    },
+    "params": {
+      "CLASS": "awning-tricycle",
+      "CONF": "0.8",
+      "RUN": "1",
+      "T_FROM": "2026-03-06 00:00:00",
+      "T_TO": "2026-03-07 00:00:00",
+      "M_FROM": "2026-03-06 09:20:00",
+      "M_TO": "2026-03-06 09:21:00"
+    },
+    "image_samples": [
+      {
+        "image_id": 2491,
+        "rows": 411
+      },
+      {
+        "image_id": 3267,
+        "rows": 719
+      },
+      {
+        "image_id": 960,
+        "rows": 2628
+      }
+    ],
+    "index": {
+      "build_s": 27.028809099999307,
+      "extra_mb": 277.77433600000006
+    },
+    "batch_copy": {
+      "median": 0.115177,
+      "min": 0.106629,
+      "max": 0.126195,
+      "runs": 5,
+      "rows_per_batch": 5000
+    },
+    "inserted_rows": 55400
+  },
+  "duckdb": {
+    "workloads": {
+      "E1": {
+        "untuned": 7.722496900000806,
+        "tuned": 8.798286800000824
+      },
+      "E2": {
+        "untuned": 132.132864,
+        "tuned": 137.1136
+      },
+      "A1": {
+        "untuned": 77.15900000039255,
+        "tuned": 76.63039999988541
+      },
+      "A2": {
+        "untuned": 69.43190000038157,
+        "tuned": 71.95409999985714
+      },
+      "A3": {
+        "untuned": 14.062300000659889,
+        "tuned": 14.105899999776739
+      },
+      "B1": {
+        "untuned": 52.052500000172586,
+        "tuned": 55.11879999994562
+      },
+      "B3": {
+        "untuned": 3.7671499999305524,
+        "tuned": 3.8652499997624545
+      },
+      "B2": {
+        "untuned": 5.665899999712565,
+        "tuned": 16.08635000002323
+      },
+      "B4": {
+        "untuned": 1.580899999680696,
+        "tuned": 1.5130000001590815
+      },
+      "C1": {
+        "untuned": 3.783099999964179,
+        "tuned": 3.7950999994791346
+      },
+      "C2": {
+        "untuned": 2.551300000050105,
+        "tuned": 2.6072999999087187
+      },
+      "C3": {
+        "untuned": null,
+        "tuned": 1802.3473000002923
+      },
+      "D1": {
+        "untuned": null,
+        "tuned": 0.36859355000001415
+      },
+      "D2": {
+        "untuned": null,
+        "tuned": 4.611001249999731
+      },
+      "C4": {
+        "untuned": null,
+        "tuned": 2106.93160000028
+      }
+    },
+    "detail": {
+      "E1.untuned": {
+        "copy_s": 7.721592300000339,
+        "finish_s": 0.000904600000467326,
+        "build_s": 0
+      },
+      "A1.untuned": {
+        "median": 0.07715900000039255,
+        "min": 0.07629610000003595,
+        "max": 0.07860590000018419,
+        "runs": 5,
+        "first": 0.0780559999993784,
+        "all": [
+          0.0780559999993784,
+          0.07715900000039255,
+          0.07673930000055407,
+          0.07738890000018728,
+          0.07860590000018419,
+          0.07629610000003595
+        ]
+      },
+      "A2.untuned": {
+        "median": 0.06943190000038157,
+        "min": 0.06809989999965183,
+        "max": 0.07635200000004261,
+        "runs": 5,
+        "first": 0.07723059999989346,
+        "all": [
+          0.07723059999989346,
+          0.06943190000038157,
+          0.06857969999964553,
+          0.07635200000004261,
+          0.06809989999965183,
+          0.06996069999968313
+        ]
+      },
+      "A3.untuned": {
+        "median": 0.014062300000659889,
+        "min": 0.011734700000488374,
+        "max": 0.014516700000058336,
+        "runs": 5,
+        "first": 0.012181099999907019,
+        "all": [
+          0.012181099999907019,
+          0.014085400000112713,
+          0.014516700000058336,
+          0.014062300000659889,
+          0.012432100000296487,
+          0.011734700000488374
+        ]
+      },
+      "B1.untuned": {
+        "median": 0.052052500000172586,
+        "min": 0.05084739999983867,
+        "max": 0.05453880000004574,
+        "runs": 5,
+        "first": 0.05295179999939137,
+        "all": [
+          0.05295179999939137,
+          0.052052500000172586,
+          0.0540303000007043,
+          0.051399099999798636,
+          0.05084739999983867,
+          0.05453880000004574
+        ]
+      },
+      "B3.untuned": {
+        "median": 0.0037671499999305524,
+        "min": 0.003357799999321287,
+        "max": 0.004272399999535992,
+        "runs": 30,
+        "first": 0.004087600000275415,
+        "all": [
+          0.004087600000275415,
+          0.00357110000004468,
+          0.003567200000361481,
+          0.003825900000265392,
+          0.004272399999535992,
+          0.004200700000183133,
+          0.003770999999687774,
+          0.0039368999996440834,
+          0.00393160000021453,
+          0.0035434000001259847,
+          0.003557300000466057,
+          0.003614000000197848,
+          0.003967200000261073,
+          0.003766800000448711,
+          0.003559800000402902,
+          0.003492300000289106,
+          0.003769300000385556,
+          0.003849100000479666,
+          0.0034887000001617707,
+          0.003357799999321287,
+          0.003385099999832164,
+          0.003943799999433395,
+          0.004251700000168057,
+          0.0039133999998739455,
+          0.003388400000403635,
+          0.003812400000242633,
+          0.0037674999994123937,
+          0.0033671000001049833,
+          0.003476500000033411,
+          0.0036145000003671157,
+          0.003971099999944272
+        ]
+      },
+      "B2.untuned": [
+        {
+          "image_id": 2491,
+          "rows": 411,
+          "median_ms": 5.2069500002289715,
+          "timing_s": {
+            "median": 0.0052069500002289715,
+            "min": 0.0045470999993995065,
+            "max": 0.006846799999948416,
+            "runs": 30,
+            "first": 0.004816099999516155,
+            "all": [
+              0.004816099999516155,
+              0.005007100000511855,
+              0.005309799999849929,
+              0.005219800000304531,
+              0.0049736000000848435,
+              0.00611399999979767,
+              0.005668699999660021,
+              0.00486079999973299,
+              0.005770200000370096,
+              0.004797599999619706,
+              0.0045470999993995065,
+              0.005055900000115798,
+              0.006522499999846332,
+              0.005146399999830464,
+              0.0046728000006623915,
+              0.005127200000060839,
+              0.0061852000008002506,
+              0.005122499999743013,
+              0.005615300000499701,
+              0.0053195999998933985,
+              0.0065000999993571895,
+              0.005893900000046415,
+              0.005345800000213785,
+              0.005204600000070059,
+              0.005209300000387884,
+              0.0049242999994021375,
+              0.004734199999802513,
+              0.005110500000228058,
+              0.006846799999948416,
+              0.004801699999916309,
+              0.005296499999531079
+            ]
+          }
+        },
+        {
+          "image_id": 3267,
+          "rows": 719,
+          "median_ms": 5.665899999712565,
+          "timing_s": {
+            "median": 0.005665899999712565,
+            "min": 0.005084500000521075,
+            "max": 0.008291899999676389,
+            "runs": 30,
+            "first": 0.005364200000258279,
+            "all": [
+              0.005364200000258279,
+              0.005185099999835074,
+              0.005493000000569737,
+              0.005768200000602519,
+              0.005315299999892886,
+              0.008291899999676389,
+              0.006223399999726098,
+              0.005315100000188977,
+              0.005084500000521075,
+              0.005169400000340829,
+              0.005505600000105915,
+              0.005641599999762548,
+              0.005383900000197173,
+              0.005555899999308167,
+              0.0055879000001368695,
+              0.005690199999662582,
+              0.005409299999882933,
+              0.005718200000046636,
+              0.005562800000006973,
+              0.005343699999684759,
+              0.006944400000065798,
+              0.005334800000127871,
+              0.006529600000249047,
+              0.006293700000242097,
+              0.005912800000260177,
+              0.0060621000002356595,
+              0.005871299999853363,
+              0.005789399999230227,
+              0.006236000000171771,
+              0.006323000000520551,
+              0.005800099999760278
+            ]
+          }
+        },
+        {
+          "image_id": 960,
+          "rows": 2628,
+          "median_ms": 8.488649999890185,
+          "timing_s": {
+            "median": 0.008488649999890185,
+            "min": 0.007811499999661464,
+            "max": 0.010028200000306242,
+            "runs": 30,
+            "first": 0.009673300000031304,
+            "all": [
+              0.009673300000031304,
+              0.008307500000228174,
+              0.009110599999985425,
+              0.008374200000616838,
+              0.009267399999771442,
+              0.010028200000306242,
+              0.008461700000225392,
+              0.00887590000002092,
+              0.00805930000024091,
+              0.00862920000054146,
+              0.007964399999764282,
+              0.008502399999997579,
+              0.008008900000277208,
+              0.008610199999566248,
+              0.008253399999375688,
+              0.008829700000205776,
+              0.008131800000228395,
+              0.00927640000008978,
+              0.008589799999754177,
+              0.008474899999782792,
+              0.00828929999988759,
+              0.00804840000000695,
+              0.008299399999486923,
+              0.008866000000125496,
+              0.008336200000485405,
+              0.00864460000047984,
+              0.008416099999521975,
+              0.008766699999796401,
+              0.007811499999661464,
+              0.009293999999499647,
+              0.00874039999962406
+            ]
+          }
+        }
+      ],
+      "B4.untuned": {
+        "n": 1000,
+        "median_ms": 1.580899999680696,
+        "p95_ms": 2.18239999958314,
+        "mean_ms": 1.6758345999833182,
+        "ops_per_s": 596.7175997022346
+      },
+      "C1.untuned": {
+        "n": 1000,
+        "median_ms": 3.783099999964179,
+        "p95_ms": 4.552000000330736,
+        "mean_ms": 3.9140846000009333,
+        "ops_per_s": 255.48757939462052
+      },
+      "C2.untuned": {
+        "n": 500,
+        "median_ms": 2.551300000050105,
+        "p95_ms": 3.4394000003885594,
+        "mean_ms": 2.730736400035312,
+        "ops_per_s": 366.20158576531543
+      },
+      "E1.tuned": {
+        "copy_s": 8.172672200000306,
+        "finish_s": 0.0008851000002323417,
+        "build_s": 0.624729500000285
+      },
+      "A1.tuned": {
+        "median": 0.07663039999988541,
+        "min": 0.0756346999996822,
+        "max": 0.0779474000000846,
+        "runs": 5,
+        "first": 0.07631519999995362,
+        "all": [
+          0.07631519999995362,
+          0.07714049999958661,
+          0.07663039999988541,
+          0.0756346999996822,
+          0.07645679999950517,
+          0.0779474000000846
+        ]
+      },
+      "A2.tuned": {
+        "median": 0.07195409999985714,
+        "min": 0.0676776999998765,
+        "max": 0.07316929999979038,
+        "runs": 5,
+        "first": 0.07051869999941118,
+        "all": [
+          0.07051869999941118,
+          0.0676776999998765,
+          0.07009349999952974,
+          0.07316929999979038,
+          0.07195409999985714,
+          0.0724419999996826
+        ]
+      },
+      "A3.tuned": {
+        "median": 0.014105899999776739,
+        "min": 0.012493400000494148,
+        "max": 0.014841399999568239,
+        "runs": 5,
+        "first": 0.014506599999549508,
+        "all": [
+          0.014506599999549508,
+          0.014043400000446127,
+          0.014105899999776739,
+          0.014252199999646109,
+          0.014841399999568239,
+          0.012493400000494148
+        ]
+      },
+      "B1.tuned": {
+        "median": 0.05511879999994562,
+        "min": 0.05380119999972521,
+        "max": 0.05707220000022062,
+        "runs": 5,
+        "first": 0.053791999999702966,
+        "all": [
+          0.053791999999702966,
+          0.05626940000001923,
+          0.05380119999972521,
+          0.05707220000022062,
+          0.05482720000054542,
+          0.05511879999994562
+        ]
+      },
+      "B3.tuned": {
+        "median": 0.0038652499997624545,
+        "min": 0.003363899999385467,
+        "max": 0.0044589999997697305,
+        "runs": 30,
+        "first": 0.004474100000152248,
+        "all": [
+          0.004474100000152248,
+          0.004231300000355986,
+          0.004222299999128154,
+          0.003656599999885657,
+          0.003590999999687483,
+          0.004433899999639834,
+          0.004220100000566163,
+          0.0036278999996284256,
+          0.0034863999999288353,
+          0.0044589999997697305,
+          0.004144000000451342,
+          0.0038529000003109104,
+          0.00349370000003546,
+          0.004312700000809855,
+          0.0042579000000841916,
+          0.003780699999879289,
+          0.003363899999385467,
+          0.003859500000544358,
+          0.003993100000116101,
+          0.0035715000003619934,
+          0.0033978000001297914,
+          0.003363899999385467,
+          0.004336599999987811,
+          0.004053599999679136,
+          0.0038640000002487795,
+          0.0034858999997595674,
+          0.0038664999992761295,
+          0.004321600000366743,
+          0.004115599999749975,
+          0.0034851999998863903,
+          0.0038807000000815606
+        ]
+      },
+      "B2.tuned": [
+        {
+          "image_id": 2491,
+          "rows": 411,
+          "median_ms": 10.573849999673257,
+          "timing_s": {
+            "median": 0.010573849999673257,
+            "min": 0.009551300000566698,
+            "max": 0.014995200000157638,
+            "runs": 30,
+            "first": 0.010832400000253983,
+            "all": [
+              0.010832400000253983,
+              0.01040389999980107,
+              0.009747900000547816,
+              0.010961899999529123,
+              0.011183599999640137,
+              0.011241700000027777,
+              0.014995200000157638,
+              0.010757500000181608,
+              0.010637899999892397,
+              0.010636500000146043,
+              0.010604299999613431,
+              0.010638699999617529,
+              0.011175500000717875,
+              0.011948399999710091,
+              0.010753699999440869,
+              0.010648700000274403,
+              0.009879000000182714,
+              0.009899599999698694,
+              0.00967040000068664,
+              0.009619699999348086,
+              0.010406800000055227,
+              0.00987619999978051,
+              0.009924799999680545,
+              0.010543399999733083,
+              0.009551300000566698,
+              0.0108221999998932,
+              0.011296800000309304,
+              0.009684799999376992,
+              0.009782800000721181,
+              0.010170499999730964,
+              0.009800499999983003
+            ]
+          }
+        },
+        {
+          "image_id": 3267,
+          "rows": 719,
+          "median_ms": 16.08635000002323,
+          "timing_s": {
+            "median": 0.01608635000002323,
+            "min": 0.015256299999236944,
+            "max": 0.017483600000559818,
+            "runs": 30,
+            "first": 0.01562610000019049,
+            "all": [
+              0.01562610000019049,
+              0.015551200000118115,
+              0.015966500000104134,
+              0.016228399999818066,
+              0.015824300000531366,
+              0.016165799999726005,
+              0.015558999999484513,
+              0.01596490000065387,
+              0.016555599999264814,
+              0.015618999999787775,
+              0.015795100000104867,
+              0.015401800000290677,
+              0.016263900000012654,
+              0.015942699999868637,
+              0.015256299999236944,
+              0.01595069999984844,
+              0.015955299999404815,
+              0.01573610000014014,
+              0.016127599999890663,
+              0.0160451000001558,
+              0.016832999999678577,
+              0.017001299999719777,
+              0.016577800000050047,
+              0.016983500000606,
+              0.01622230000066338,
+              0.01668229999995674,
+              0.016187100000024657,
+              0.016923400000450783,
+              0.01651380000021163,
+              0.017483600000559818,
+              0.01602069999989908
+            ]
+          }
+        },
+        {
+          "image_id": 960,
+          "rows": 2628,
+          "median_ms": 44.347799999741255,
+          "timing_s": {
+            "median": 0.044347799999741255,
+            "min": 0.04291209999973944,
+            "max": 0.051401800000348885,
+            "runs": 30,
+            "first": 0.04379440000047907,
+            "all": [
+              0.04379440000047907,
+              0.045019500000307744,
+              0.04423219999989669,
+              0.04371369999989838,
+              0.04424010000002454,
+              0.04372330000023794,
+              0.04490099999929953,
+              0.04472029999942606,
+              0.051391200000580284,
+              0.04586990000007063,
+              0.05133269999987533,
+              0.04349299999921641,
+              0.0437182000005123,
+              0.051401800000348885,
+              0.044262800000069547,
+              0.0450459999992745,
+              0.04317499999979191,
+              0.0445648999993864,
+              0.04433679999965534,
+              0.04670039999928122,
+              0.04445980000036798,
+              0.04435879999982717,
+              0.04367120000006253,
+              0.04305050000039046,
+              0.044115900000178954,
+              0.04291209999973944,
+              0.044823400000495894,
+              0.043968300000415184,
+              0.04426250000051368,
+              0.0446470999995654,
+              0.04457819999970525
+            ]
+          }
+        }
+      ],
+      "B4.tuned": {
+        "n": 1000,
+        "median_ms": 1.5130000001590815,
+        "p95_ms": 2.2337999998853775,
+        "mean_ms": 1.6279464999952324,
+        "ops_per_s": 614.2708006700027
+      },
+      "C1.tuned": {
+        "n": 1000,
+        "median_ms": 3.7950999994791346,
+        "p95_ms": 4.829199999221601,
+        "mean_ms": 3.969701899996835,
+        "ops_per_s": 251.90808408077123
+      },
+      "C2.tuned": {
+        "n": 500,
+        "median_ms": 2.6072999999087187,
+        "p95_ms": 3.481900000224414,
+        "mean_ms": 2.754947799983711,
+        "ops_per_s": 362.98328411373626
+      },
+      "C3.tuned": {
+        "median": 1.8023473000002923,
+        "min": 1.7593130999994173,
+        "max": 1.876619199999368,
+        "runs": 5,
+        "rows": 5000
+      },
+      "D1.tuned": {
+        "clients": 8
+      },
+      "D2.tuned": {
+        "clients": 8
+      },
+      "C4.tuned": {
+        "rows": 498972
+      }
+    },
+    "checks": {
+      "untuned": {
+        "A1": {
+          "rows": 100,
+          "sha256": "4975122858028c415fbf9005b546e274b57929d6cb2cdd911dec49f980a735ad"
+        },
+        "A2": {
+          "rows": 15000,
+          "sha256": "29285e5e6b1d2bc08eba57f85f3676e032ba526f840117dda032c2e4fc61d738"
+        },
+        "A3": {
+          "rows": 7,
+          "sha256": "bf6f947f345b744559d95702575022499069ca4ac79e187ae1dedfa020a36991"
+        },
+        "B1": {
+          "rows": 7824,
+          "sha256": "77b227392ef37b8bc115484a69a3e4844c9e6b180c17913ddcdbd4b178de28bc"
+        },
+        "B3": {
+          "rows": 2054,
+          "sha256": "6c2ed55dbb04f0a31507b1221b7cef28de0411f8ce7aa048afec1335c1790343"
+        },
+        "B2.1": {
+          "rows": 411,
+          "sha256": "3c3d191d724e2b69f3ac02a5e6d8d4e831ea3ab309f0cfb75631190bbfa8cdc7"
+        },
+        "B2.2": {
+          "rows": 719,
+          "sha256": "648f4eecc237eea6f3b8fd0b2e76124ebdc149593c9c08f4c153a25a5fcaeaa3"
+        },
+        "B2.3": {
+          "rows": 2628,
+          "sha256": "bdb1144afc37396da9d3da493b399f04eec30c3607f27c3dfd01ca26ba0042cc"
+        }
+      },
+      "tuned": {
+        "A1": {
+          "rows": 100,
+          "sha256": "4975122858028c415fbf9005b546e274b57929d6cb2cdd911dec49f980a735ad"
+        },
+        "A2": {
+          "rows": 15000,
+          "sha256": "29285e5e6b1d2bc08eba57f85f3676e032ba526f840117dda032c2e4fc61d738"
+        },
+        "A3": {
+          "rows": 7,
+          "sha256": "bf6f947f345b744559d95702575022499069ca4ac79e187ae1dedfa020a36991"
+        },
+        "B1": {
+          "rows": 7824,
+          "sha256": "77b227392ef37b8bc115484a69a3e4844c9e6b180c17913ddcdbd4b178de28bc"
+        },
+        "B3": {
+          "rows": 2054,
+          "sha256": "6c2ed55dbb04f0a31507b1221b7cef28de0411f8ce7aa048afec1335c1790343"
+        },
+        "B2.1": {
+          "rows": 411,
+          "sha256": "3c3d191d724e2b69f3ac02a5e6d8d4e831ea3ab309f0cfb75631190bbfa8cdc7"
+        },
+        "B2.2": {
+          "rows": 719,
+          "sha256": "648f4eecc237eea6f3b8fd0b2e76124ebdc149593c9c08f4c153a25a5fcaeaa3"
+        },
+        "B2.3": {
+          "rows": 2628,
+          "sha256": "bdb1144afc37396da9d3da493b399f04eec30c3607f27c3dfd01ca26ba0042cc"
+        }
+      }
+    },
+    "starts": {
+      "untuned": {
+        "rows": 4876407,
+        "min_det_id": 1,
+        "max_det_id": 4876407
+      },
+      "tuned": {
+        "rows": 4876407,
+        "min_det_id": 1,
+        "max_det_id": 4876407
+      }
+    },
+    "plans": {
+      "untuned": {
+        "A3": "╭─ Summary ───────────╮\n│ Total Time: 0.0137s │\n╰─────────────────────╯\n╭─ Order By ─────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Order By: hour ASC                                                                                     │\n│ 7 rows                                                                                             0µs │\n╰────────────────────────────────────────────────────┬───────────────────────────────────────────────────╯\n╭─ Hash Group By ────────────────────────────────────┴───────────────────────────────────────────────────╮\n│ Groups: #0                                                                                             │\n│ Aggregates: count_star(), avg(#1)                                                                      │\n│ 7 rows                                                                                          20.0ms │\n╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯\n╭─ Projection ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮\n│ Projections:                                                                                           │\n│ date_trunc('hour', detected_at), CAST(confidence AS DOUBLE)                                            │\n│ 541,692 rows                                                                                    20.0ms │\n╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯\n╭─ Table Scan ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮\n│ Table: suite.main.detections                                                                           │\n│ Type: Sequential Scan                                                                                  │\n│ Projections: detected_at, confidence                                                                   │\n│ Filters:                                                                                               │\n│ (detected_at >= '2026-03-06 00:00:00'::TIMESTAMP) AND (detected_at < '2026-03-07 00:00:00'::TIMESTAMP) │\n│ Row Groups Scanned: 6 / 42                                                                             │\n│ 541,692 rows                                                                                    10.0ms │\n╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
+        "B1": "╭─ Summary ───────────╮\n│ Total Time: 0.0349s │\n╰─────────────────────╯\n╭─ Projection ─────────────────────────────╮\n│ Projections: image_id, class_name,       │\n│              confidence, x, y, w, h      │\n│ 7,824 rows                        10.0ms │\n╰─────────────────────┒┎───────────────────╯\n╭─ Table Scan ────────┚┖───────────────────╮\n│ Table: suite.main.detections             │\n│ Type: Sequential Scan                    │\n│ Projections: class_name, confidence,     │\n│              image_id, x, y, w, h        │\n│ Filters: class_name = 'awning-tricycle', │\n│          confidence >= 0.8               │\n│ Row Groups Scanned: 42 / 42              │\n│ 7,824 rows                       240.0ms │\n╰──────────────────────────────────────────╯",
+        "B3": "╭─ Summary ───────────╮\n│ Total Time: 0.0023s │\n╰─────────────────────╯\n╭─ Table Scan ───────────────────────────────────────────────────────────────────────────────────────────╮\n│ Table: suite.main.detections                                                                           │\n│ Type: Sequential Scan                                                                                  │\n│ Projections: det_id, class_name, confidence                                                            │\n│ Filters:                                                                                               │\n│ (detected_at >= '2026-03-06 09:20:00'::TIMESTAMP) AND (detected_at < '2026-03-06 09:21:00'::TIMESTAMP) │\n│ Row Groups Scanned: 1 / 42                                                                             │\n│ 2,054 rows                                                                                         0µs │\n╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
+        "B2.1": "╭─ Summary ───────────╮\n│ Total Time: 0.0048s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Sequential Scan        │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 2491     │\n│ Row Groups Scanned: 19 / 42  │\n│ 411 rows              20.0ms │\n╰──────────────────────────────╯",
+        "B2.2": "╭─ Summary ───────────╮\n│ Total Time: 0.0044s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Sequential Scan        │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 3267     │\n│ Row Groups Scanned: 19 / 42  │\n│ 719 rows              20.0ms │\n╰──────────────────────────────╯",
+        "B2.3": "╭─ Summary ───────────╮\n│ Total Time: 0.0047s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Sequential Scan        │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 960      │\n│ Row Groups Scanned: 18 / 42  │\n│ 2,628 rows            20.0ms │\n╰──────────────────────────────╯",
+        "B4": "╭─ Summary ───────────╮\n│ Total Time: 0.0016s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Index Scan             │\n│ Projections: det_id, run_id, │\n│              model,          │\n│              image_id,       │\n│              image_name,     │\n│              class_id,       │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h,        │\n│              detected_at     │\n│ Filters: det_id = 933913     │\n│ Row Groups Scanned: 0 / 42   │\n│ 1 row                    0µs │\n╰──────────────────────────────╯"
+      },
+      "tuned": {
+        "A3": "╭─ Summary ───────────╮\n│ Total Time: 0.0132s │\n╰─────────────────────╯\n╭─ Order By ─────────────────────────────────────────────────────────────────────────────────────────────╮\n│ Order By: hour ASC                                                                                     │\n│ 7 rows                                                                                             0µs │\n╰────────────────────────────────────────────────────┬───────────────────────────────────────────────────╯\n╭─ Hash Group By ────────────────────────────────────┴───────────────────────────────────────────────────╮\n│ Groups: #0                                                                                             │\n│ Aggregates: count_star(), avg(#1)                                                                      │\n│ 7 rows                                                                                          20.0ms │\n╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯\n╭─ Projection ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮\n│ Projections:                                                                                           │\n│ date_trunc('hour', detected_at), CAST(confidence AS DOUBLE)                                            │\n│ 541,692 rows                                                                                    20.0ms │\n╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯\n╭─ Table Scan ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮\n│ Table: suite.main.detections                                                                           │\n│ Type: Sequential Scan                                                                                  │\n│ Projections: detected_at, confidence                                                                   │\n│ Filters:                                                                                               │\n│ (detected_at >= '2026-03-06 00:00:00'::TIMESTAMP) AND (detected_at < '2026-03-07 00:00:00'::TIMESTAMP) │\n│ Row Groups Scanned: 6 / 42                                                                             │\n│ 541,692 rows                                                                                    10.0ms │\n╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
+        "B1": "╭─ Summary ───────────╮\n│ Total Time: 0.0346s │\n╰─────────────────────╯\n╭─ Projection ─────────────────────────────╮\n│ Projections: image_id, class_name,       │\n│              confidence, x, y, w, h      │\n│ 7,824 rows                        10.0ms │\n╰─────────────────────┒┎───────────────────╯\n╭─ Table Scan ────────┚┖───────────────────╮\n│ Table: suite.main.detections             │\n│ Type: Sequential Scan                    │\n│ Projections: class_name, confidence,     │\n│              image_id, x, y, w, h        │\n│ Filters: class_name = 'awning-tricycle', │\n│          confidence >= 0.8               │\n│ Row Groups Scanned: 42 / 42              │\n│ 7,824 rows                       230.0ms │\n╰──────────────────────────────────────────╯",
+        "B3": "╭─ Summary ───────────╮\n│ Total Time: 0.0020s │\n╰─────────────────────╯\n╭─ Table Scan ───────────────────────────────────────────────────────────────────────────────────────────╮\n│ Table: suite.main.detections                                                                           │\n│ Type: Sequential Scan                                                                                  │\n│ Projections: det_id, class_name, confidence                                                            │\n│ Filters:                                                                                               │\n│ (detected_at >= '2026-03-06 09:20:00'::TIMESTAMP) AND (detected_at < '2026-03-06 09:21:00'::TIMESTAMP) │\n│ Row Groups Scanned: 1 / 42                                                                             │\n│ 2,054 rows                                                                                         0µs │\n╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
+        "B2.1": "╭─ Summary ───────────╮\n│ Total Time: 0.0099s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Index Scan             │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 2491     │\n│ Row Groups Scanned: 0 / 42   │\n│ 411 rows              10.0ms │\n╰──────────────────────────────╯",
+        "B2.2": "╭─ Summary ───────────╮\n│ Total Time: 0.0149s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Index Scan             │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 3267     │\n│ Row Groups Scanned: 0 / 42   │\n│ 719 rows              10.0ms │\n╰──────────────────────────────╯",
+        "B2.3": "╭─ Summary ───────────╮\n│ Total Time: 0.0426s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Index Scan             │\n│ Projections: det_id, run_id, │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h         │\n│ Filters: image_id = 960      │\n│ Row Groups Scanned: 0 / 42   │\n│ 2,628 rows            50.0ms │\n╰──────────────────────────────╯",
+        "B4": "╭─ Summary ───────────╮\n│ Total Time: 0.0016s │\n╰─────────────────────╯\n╭─ Table Scan ─────────────────╮\n│ Table: suite.main.detections │\n│ Type: Index Scan             │\n│ Projections: det_id, run_id, │\n│              model,          │\n│              image_id,       │\n│              image_name,     │\n│              class_id,       │\n│              class_name,     │\n│              confidence, x,  │\n│              y, w, h,        │\n│              detected_at     │\n│ Filters: det_id = 933913     │\n│ Row Groups Scanned: 0 / 42   │\n│ 1 row                    0µs │\n╰──────────────────────────────╯"
+      }
+    },
+    "concurrency": {
+      "read": {
+        "1": {
+          "clients": 1,
+          "readers": 1,
+          "writers": 0,
+          "wall_s": 1.6816308999996181,
+          "ops": 1000,
+          "ops_per_s": 594.6608140943575,
+          "read_ops": 1000,
+          "write_ops": 0,
+          "reads_per_s": 594.6608140943575,
+          "writes_per_s": 0.0
+        },
+        "2": {
+          "clients": 2,
+          "readers": 2,
+          "writers": 0,
+          "wall_s": 1.7007026000001133,
+          "ops": 2000,
+          "ops_per_s": 1175.9845607338207,
+          "read_ops": 2000,
+          "write_ops": 0,
+          "reads_per_s": 1175.9845607338207,
+          "writes_per_s": 0.0
+        },
+        "4": {
+          "clients": 4,
+          "readers": 4,
+          "writers": 0,
+          "wall_s": 2.006089100000281,
+          "ops": 4000,
+          "ops_per_s": 1993.9293822988418,
+          "read_ops": 4000,
+          "write_ops": 0,
+          "reads_per_s": 1993.9293822988418,
+          "writes_per_s": 0.0
+        },
+        "8": {
+          "clients": 8,
+          "readers": 8,
+          "writers": 0,
+          "wall_s": 2.948748400000113,
+          "ops": 8000,
+          "ops_per_s": 2713.015461068056,
+          "read_ops": 8000,
+          "write_ops": 0,
+          "reads_per_s": 2713.015461068056,
+          "writes_per_s": 0.0
+        }
+      },
+      "write": {
+        "1": {
+          "clients": 1,
+          "readers": 0,
+          "writers": 1,
+          "wall_s": 0.8513376999999309,
+          "ops": 200,
+          "ops_per_s": 234.9244019147939,
+          "read_ops": 0,
+          "write_ops": 200,
+          "reads_per_s": 0.0,
+          "writes_per_s": 234.9244019147939
+        },
+        "2": {
+          "clients": 2,
+          "readers": 0,
+          "writers": 2,
+          "wall_s": 0.828385700000581,
+          "ops": 400,
+          "ops_per_s": 482.8668577930781,
+          "read_ops": 0,
+          "write_ops": 400,
+          "reads_per_s": 0.0,
+          "writes_per_s": 482.8668577930781
+        },
+        "4": {
+          "clients": 4,
+          "readers": 0,
+          "writers": 4,
+          "wall_s": 2.0090657000000647,
+          "ops": 800,
+          "ops_per_s": 398.195041605645,
+          "read_ops": 0,
+          "write_ops": 800,
+          "reads_per_s": 0.0,
+          "writes_per_s": 398.195041605645
+        },
+        "8": {
+          "clients": 8,
+          "readers": 0,
+          "writers": 8,
+          "wall_s": 7.37760199999957,
+          "ops": 1600,
+          "ops_per_s": 216.8726369354288,
+          "read_ops": 0,
+          "write_ops": 1600,
+          "reads_per_s": 0.0,
+          "writes_per_s": 216.8726369354288
+        }
+      },
+      "mixed": {
+        "2": {
+          "clients": 2,
+          "readers": 1,
+          "writers": 1,
+          "wall_s": 1.7945243999993181,
+          "ops": 1200,
+          "ops_per_s": 668.7008546668164,
+          "read_ops": 1000,
+          "write_ops": 200,
+          "reads_per_s": 557.250712222347,
+          "writes_per_s": 111.4501424444694
+        },
+        "4": {
+          "clients": 4,
+          "readers": 2,
+          "writers": 2,
+          "wall_s": 2.828529200000048,
+          "ops": 2400,
+          "ops_per_s": 848.4975159527995,
+          "read_ops": 2000,
+          "write_ops": 400,
+          "reads_per_s": 707.0812632939995,
+          "writes_per_s": 141.41625265879992
+        },
+        "8": {
+          "clients": 8,
+          "readers": 4,
+          "writers": 4,
+          "wall_s": 4.068712199999936,
+          "ops": 4800,
+          "ops_per_s": 1179.7344624178813,
+          "read_ops": 4000,
+          "write_ops": 800,
+          "reads_per_s": 983.1120520149011,
+          "writes_per_s": 196.62241040298022
+        }
+      }
+    },
+    "params": {
+      "CLASS": "awning-tricycle",
+      "CONF": "0.8",
+      "RUN": "1",
+      "T_FROM": "2026-03-06 00:00:00",
+      "T_TO": "2026-03-07 00:00:00",
+      "M_FROM": "2026-03-06 09:20:00",
+      "M_TO": "2026-03-06 09:21:00"
+    },
+    "image_samples": [
+      {
+        "image_id": 2491,
+        "rows": 411
+      },
+      {
+        "image_id": 3267,
+        "rows": 719
+      },
+      {
+        "image_id": 960,
+        "rows": 2628
+      }
+    ],
+    "index": {
+      "build_s": 0.624729500000285,
+      "extra_mb": 4.980735999999979
+    },
+    "batch_copy": {
+      "median": 0.1295361000002231,
+      "min": 0.1168097999998281,
+      "max": 0.21445760000005976,
+      "runs": 5,
+      "rows_per_batch": 5000
+    },
+    "inserted_rows": 55400,
+    "lock": {
+      "rw": "ERROR: IO Error: Cannot open file \"D:\\Codex\\DBMS\\verification\\full-results\\suite-_go24my0\\suite.duckdb\": The process cannot access the file because it is being used by another process.",
+      "ro": "ERROR: IO Error: Cannot open file \"D:\\Codex\\DBMS\\verification\\full-results\\suite-_go24my0\\suite.duckdb\": The process cannot access the file because it is being used by another process."
+    }
+  },
+  "duckdb_version": "2.0.1"
+}

@@ -1,0 +1,223 @@
+-- A3, untuned setup
+GroupAggregate  (cost=121774.07..196187.27 rows=528599 width=24) (actual time=608.090..800.738 rows=7.00 loops=1)
+  Group Key: (date_trunc('hour'::text, detected_at))
+  Buffers: shared hit=14999 read=51139, temp read=1464 written=1471
+  ->  Gather Merge  (cost=121774.07..184235.97 rows=536308 width=12) (actual time=580.540..717.896 rows=541692.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=14999 read=51139, temp read=1464 written=1471
+        ->  Sort  (cost=120774.04..121332.70 rows=223462 width=12) (actual time=538.311..559.394 rows=180564.00 loops=3)
+              Sort Key: (date_trunc('hour'::text, detected_at))
+              Sort Method: external merge  Disk: 3528kB
+              Buffers: shared hit=14999 read=51139, temp read=1464 written=1471
+              Worker 0:  Sort Method: external merge  Disk: 3328kB
+              Worker 1:  Sort Method: external merge  Disk: 4856kB
+              ->  Parallel Seq Scan on detections  (cost=0.00..97097.81 rows=223462 width=12) (actual time=221.075..484.563 rows=180564.00 loops=3)
+                    Filter: ((detected_at >= '2026-03-06 00:00:00'::timestamp without time zone) AND (detected_at < '2026-03-07 00:00:00'::timestamp without time zone))
+                    Rows Removed by Filter: 1444905
+                    Buffers: shared hit=14925 read=51139
+Planning:
+  Buffers: shared hit=92 read=12
+Planning Time: 5.759 ms
+Execution Time: 809.688 ms
+
+======================================================================
+
+-- B1, untuned setup
+Gather  (cost=1000.00..98233.76 rows=6946 width=30) (actual time=1.536..446.479 rows=7824.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=14902 read=51162
+  ->  Parallel Seq Scan on detections  (cost=0.00..96539.16 rows=2894 width=30) (actual time=1.475..364.710 rows=2608.00 loops=3)
+        Filter: ((confidence >= '0.8'::real) AND ((class_name)::text = 'awning-tricycle'::text))
+        Rows Removed by Filter: 1622861
+        Buffers: shared hit=14902 read=51162
+Planning:
+  Buffers: shared hit=86
+Planning Time: 2.073 ms
+Execution Time: 447.217 ms
+
+======================================================================
+
+-- B3, untuned setup
+Gather  (cost=1000.00..97670.06 rows=1309 width=18) (actual time=535.199..546.851 rows=2054.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=15184 read=50880
+  ->  Parallel Seq Scan on detections  (cost=0.00..96539.16 rows=545 width=18) (actual time=400.931..401.577 rows=684.67 loops=3)
+        Filter: ((detected_at >= '2026-03-06 09:20:00'::timestamp without time zone) AND (detected_at < '2026-03-06 09:21:00'::timestamp without time zone))
+        Rows Removed by Filter: 1624784
+        Buffers: shared hit=15184 read=50880
+Planning:
+  Buffers: shared hit=68
+Planning Time: 1.926 ms
+Execution Time: 547.072 ms
+
+======================================================================
+
+-- B2.1, untuned setup
+Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=48.308..378.186 rows=411.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=15466 read=50598
+  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=115.085..331.236 rows=137.00 loops=3)
+        Filter: (image_id = 2491)
+        Rows Removed by Filter: 1625332
+        Buffers: shared hit=15466 read=50598
+Planning:
+  Buffers: shared hit=84
+Planning Time: 2.215 ms
+Execution Time: 378.342 ms
+
+======================================================================
+
+-- B2.2, untuned setup
+Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=60.040..396.773 rows=719.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=15748 read=50316
+  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=66.711..343.301 rows=239.67 loops=3)
+        Filter: (image_id = 3267)
+        Rows Removed by Filter: 1625229
+        Buffers: shared hit=15748 read=50316
+Planning:
+  Buffers: shared hit=84
+Planning Time: 2.467 ms
+Execution Time: 397.000 ms
+
+======================================================================
+
+-- B2.3, untuned setup
+Gather  (cost=1000.00..92554.06 rows=941 width=38) (actual time=20.435..432.689 rows=2628.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=15904 read=50160 written=1
+  ->  Parallel Seq Scan on detections  (cost=0.00..91459.96 rows=392 width=38) (actual time=66.437..314.187 rows=876.00 loops=3)
+        Filter: (image_id = 960)
+        Rows Removed by Filter: 1624593
+        Buffers: shared hit=15904 read=50160 written=1
+Planning:
+  Buffers: shared hit=84
+Planning Time: 2.207 ms
+Execution Time: 432.999 ms
+
+======================================================================
+
+-- B4, untuned setup
+Index Scan using detections_pkey on detections  (cost=0.43..8.45 rows=1 width=74) (actual time=0.096..0.097 rows=1.00 loops=1)
+  Index Cond: (det_id = 933913)
+  Index Searches: 1
+  Buffers: shared hit=6 read=1
+Planning:
+  Buffers: shared hit=96 read=1
+Planning Time: 2.731 ms
+Execution Time: 0.243 ms
+
+======================================================================
+
+-- A3, tuned setup
+GroupAggregate  (cost=85405.99..98740.09 rows=530992 width=24) (actual time=531.427..668.127 rows=7.00 loops=1)
+  Group Key: (date_trunc('hour'::text, detected_at))
+  Buffers: shared hit=309086, temp read=1463 written=1470
+  ->  Sort  (cost=85405.99..86748.30 rows=536922 width=12) (actual time=508.840..572.970 rows=541692.00 loops=1)
+        Sort Key: (date_trunc('hour'::text, detected_at))
+        Sort Method: external merge  Disk: 11704kB
+        Buffers: shared hit=309086, temp read=1463 written=1470
+        ->  Index Scan using idx_det_time on detections  (cost=0.43..25129.18 rows=536922 width=12) (actual time=0.052..390.520 rows=541692.00 loops=1)
+              Index Cond: ((detected_at >= '2026-03-06 00:00:00'::timestamp without time zone) AND (detected_at < '2026-03-07 00:00:00'::timestamp without time zone))
+              Index Searches: 1
+              Buffers: shared hit=309083
+Planning:
+  Buffers: shared hit=177 read=9
+Planning Time: 7.571 ms
+Execution Time: 678.474 ms
+
+======================================================================
+
+-- B1, tuned setup
+Bitmap Heap Scan on detections  (cost=188.24..22357.74 rows=7786 width=30) (actual time=3.009..34.121 rows=7824.00 loops=1)
+  Recheck Cond: (((class_name)::text = 'awning-tricycle'::text) AND (confidence >= '0.8'::real))
+  Heap Blocks: exact=7300
+  Buffers: shared hit=7341
+  ->  Bitmap Index Scan on idx_det_class_conf  (cost=0.00..186.29 rows=7786 width=0) (actual time=1.976..1.977 rows=7824.00 loops=1)
+        Index Cond: (((class_name)::text = 'awning-tricycle'::text) AND (confidence >= '0.8'::real))
+        Index Searches: 1
+        Buffers: shared hit=41
+Planning:
+  Buffers: shared hit=151
+Planning Time: 6.337 ms
+Execution Time: 34.760 ms
+
+======================================================================
+
+-- B3, tuned setup
+Index Scan using idx_det_time on detections  (cost=0.43..67.77 rows=1417 width=18) (actual time=0.070..1.350 rows=2054.00 loops=1)
+  Index Cond: ((detected_at >= '2026-03-06 09:20:00'::timestamp without time zone) AND (detected_at < '2026-03-06 09:21:00'::timestamp without time zone))
+  Index Searches: 1
+  Buffers: shared hit=1598
+Planning:
+  Buffers: shared hit=133
+Planning Time: 4.879 ms
+Execution Time: 1.646 ms
+
+======================================================================
+
+-- B2.1, tuned setup
+Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.101..0.295 rows=411.00 loops=1)
+  Recheck Cond: (image_id = 2491)
+  Heap Blocks: exact=14
+  Buffers: shared hit=17
+  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.046..0.046 rows=411.00 loops=1)
+        Index Cond: (image_id = 2491)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=149
+Planning Time: 6.154 ms
+Execution Time: 0.506 ms
+
+======================================================================
+
+-- B2.2, tuned setup
+Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.107..0.401 rows=719.00 loops=1)
+  Recheck Cond: (image_id = 3267)
+  Heap Blocks: exact=19
+  Buffers: shared hit=23
+  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.065..0.065 rows=719.00 loops=1)
+        Index Cond: (image_id = 3267)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=149
+Planning Time: 6.353 ms
+Execution Time: 0.615 ms
+
+======================================================================
+
+-- B2.3, tuned setup
+Bitmap Heap Scan on detections  (cost=11.74..3436.76 rows=943 width=38) (actual time=0.153..1.039 rows=2628.00 loops=1)
+  Recheck Cond: (image_id = 960)
+  Heap Blocks: exact=46
+  Buffers: shared hit=51
+  ->  Bitmap Index Scan on idx_det_image  (cost=0.00..11.50 rows=943 width=0) (actual time=0.109..0.110 rows=2628.00 loops=1)
+        Index Cond: (image_id = 960)
+        Index Searches: 1
+        Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=149
+Planning Time: 4.801 ms
+Execution Time: 1.304 ms
+
+======================================================================
+
+-- B4, tuned setup
+Index Scan using detections_pkey on detections  (cost=0.43..8.45 rows=1 width=74) (actual time=0.121..0.123 rows=1.00 loops=1)
+  Index Cond: (det_id = 933913)
+  Index Searches: 1
+  Buffers: shared hit=6 read=1
+Planning:
+  Buffers: shared hit=157 read=1
+Planning Time: 4.531 ms
+Execution Time: 0.299 ms
+
+======================================================================

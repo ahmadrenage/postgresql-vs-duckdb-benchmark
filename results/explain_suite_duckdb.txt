@@ -1,0 +1,289 @@
+-- A3, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0137s │
+╰─────────────────────╯
+╭─ Order By ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Order By: hour ASC                                                                                     │
+│ 7 rows                                                                                             0µs │
+╰────────────────────────────────────────────────────┬───────────────────────────────────────────────────╯
+╭─ Hash Group By ────────────────────────────────────┴───────────────────────────────────────────────────╮
+│ Groups: #0                                                                                             │
+│ Aggregates: count_star(), avg(#1)                                                                      │
+│ 7 rows                                                                                          20.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Projection ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Projections:                                                                                           │
+│ date_trunc('hour', detected_at), CAST(confidence AS DOUBLE)                                            │
+│ 541,692 rows                                                                                    20.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Table Scan ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Table: suite.main.detections                                                                           │
+│ Type: Sequential Scan                                                                                  │
+│ Projections: detected_at, confidence                                                                   │
+│ Filters:                                                                                               │
+│ (detected_at >= '2026-03-06 00:00:00'::TIMESTAMP) AND (detected_at < '2026-03-07 00:00:00'::TIMESTAMP) │
+│ Row Groups Scanned: 6 / 42                                                                             │
+│ 541,692 rows                                                                                    10.0ms │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================
+
+-- B1, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0349s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────╮
+│ Projections: image_id, class_name,       │
+│              confidence, x, y, w, h      │
+│ 7,824 rows                        10.0ms │
+╰─────────────────────┒┎───────────────────╯
+╭─ Table Scan ────────┚┖───────────────────╮
+│ Table: suite.main.detections             │
+│ Type: Sequential Scan                    │
+│ Projections: class_name, confidence,     │
+│              image_id, x, y, w, h        │
+│ Filters: class_name = 'awning-tricycle', │
+│          confidence >= 0.8               │
+│ Row Groups Scanned: 42 / 42              │
+│ 7,824 rows                       240.0ms │
+╰──────────────────────────────────────────╯
+
+======================================================================
+
+-- B3, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0023s │
+╰─────────────────────╯
+╭─ Table Scan ───────────────────────────────────────────────────────────────────────────────────────────╮
+│ Table: suite.main.detections                                                                           │
+│ Type: Sequential Scan                                                                                  │
+│ Projections: det_id, class_name, confidence                                                            │
+│ Filters:                                                                                               │
+│ (detected_at >= '2026-03-06 09:20:00'::TIMESTAMP) AND (detected_at < '2026-03-06 09:21:00'::TIMESTAMP) │
+│ Row Groups Scanned: 1 / 42                                                                             │
+│ 2,054 rows                                                                                         0µs │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================
+
+-- B2.1, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0048s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Sequential Scan        │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 2491     │
+│ Row Groups Scanned: 19 / 42  │
+│ 411 rows              20.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B2.2, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0044s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Sequential Scan        │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 3267     │
+│ Row Groups Scanned: 19 / 42  │
+│ 719 rows              20.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B2.3, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0047s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Sequential Scan        │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 960      │
+│ Row Groups Scanned: 18 / 42  │
+│ 2,628 rows            20.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B4, untuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0016s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Index Scan             │
+│ Projections: det_id, run_id, │
+│              model,          │
+│              image_id,       │
+│              image_name,     │
+│              class_id,       │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h,        │
+│              detected_at     │
+│ Filters: det_id = 933913     │
+│ Row Groups Scanned: 0 / 42   │
+│ 1 row                    0µs │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- A3, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0132s │
+╰─────────────────────╯
+╭─ Order By ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Order By: hour ASC                                                                                     │
+│ 7 rows                                                                                             0µs │
+╰────────────────────────────────────────────────────┬───────────────────────────────────────────────────╯
+╭─ Hash Group By ────────────────────────────────────┴───────────────────────────────────────────────────╮
+│ Groups: #0                                                                                             │
+│ Aggregates: count_star(), avg(#1)                                                                      │
+│ 7 rows                                                                                          20.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Projection ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Projections:                                                                                           │
+│ date_trunc('hour', detected_at), CAST(confidence AS DOUBLE)                                            │
+│ 541,692 rows                                                                                    20.0ms │
+╰────────────────────────────────────────────────────┒┎──────────────────────────────────────────────────╯
+╭─ Table Scan ───────────────────────────────────────┚┖──────────────────────────────────────────────────╮
+│ Table: suite.main.detections                                                                           │
+│ Type: Sequential Scan                                                                                  │
+│ Projections: detected_at, confidence                                                                   │
+│ Filters:                                                                                               │
+│ (detected_at >= '2026-03-06 00:00:00'::TIMESTAMP) AND (detected_at < '2026-03-07 00:00:00'::TIMESTAMP) │
+│ Row Groups Scanned: 6 / 42                                                                             │
+│ 541,692 rows                                                                                    10.0ms │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================
+
+-- B1, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0346s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────╮
+│ Projections: image_id, class_name,       │
+│              confidence, x, y, w, h      │
+│ 7,824 rows                        10.0ms │
+╰─────────────────────┒┎───────────────────╯
+╭─ Table Scan ────────┚┖───────────────────╮
+│ Table: suite.main.detections             │
+│ Type: Sequential Scan                    │
+│ Projections: class_name, confidence,     │
+│              image_id, x, y, w, h        │
+│ Filters: class_name = 'awning-tricycle', │
+│          confidence >= 0.8               │
+│ Row Groups Scanned: 42 / 42              │
+│ 7,824 rows                       230.0ms │
+╰──────────────────────────────────────────╯
+
+======================================================================
+
+-- B3, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0020s │
+╰─────────────────────╯
+╭─ Table Scan ───────────────────────────────────────────────────────────────────────────────────────────╮
+│ Table: suite.main.detections                                                                           │
+│ Type: Sequential Scan                                                                                  │
+│ Projections: det_id, class_name, confidence                                                            │
+│ Filters:                                                                                               │
+│ (detected_at >= '2026-03-06 09:20:00'::TIMESTAMP) AND (detected_at < '2026-03-06 09:21:00'::TIMESTAMP) │
+│ Row Groups Scanned: 1 / 42                                                                             │
+│ 2,054 rows                                                                                         0µs │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+======================================================================
+
+-- B2.1, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0099s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Index Scan             │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 2491     │
+│ Row Groups Scanned: 0 / 42   │
+│ 411 rows              10.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B2.2, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0149s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Index Scan             │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 3267     │
+│ Row Groups Scanned: 0 / 42   │
+│ 719 rows              10.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B2.3, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0426s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Index Scan             │
+│ Projections: det_id, run_id, │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h         │
+│ Filters: image_id = 960      │
+│ Row Groups Scanned: 0 / 42   │
+│ 2,628 rows            50.0ms │
+╰──────────────────────────────╯
+
+======================================================================
+
+-- B4, tuned setup
+╭─ Summary ───────────╮
+│ Total Time: 0.0016s │
+╰─────────────────────╯
+╭─ Table Scan ─────────────────╮
+│ Table: suite.main.detections │
+│ Type: Index Scan             │
+│ Projections: det_id, run_id, │
+│              model,          │
+│              image_id,       │
+│              image_name,     │
+│              class_id,       │
+│              class_name,     │
+│              confidence, x,  │
+│              y, w, h,        │
+│              detected_at     │
+│ Filters: det_id = 933913     │
+│ Row Groups Scanned: 0 / 42   │
+│ 1 row                    0µs │
+╰──────────────────────────────╯
+
+======================================================================
