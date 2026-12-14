@@ -2,7 +2,7 @@
 
 Which database works better for summarizing millions of detections, and which responds faster when a reviewer opens one image? This Modern Database Systems semester project compares those tasks on the same synthetic records, along with data loading, updates, deletes, and concurrent reads and inserts.
 
-[Project report (Russian, Markdown)](PosteGREvsDuckDB_comparison_RU.md) · [Query timings (CSV)](results/summary.csv) · [Full benchmark results (JSON)](results/results_suite.json)
+[Project report (Russian, Markdown)](Project_Report_RU.md) · [Query timings (CSV)](results/summary.csv) · [Full benchmark results (JSON)](results/results_suite.json)
 
 ## Results at a glance
 
